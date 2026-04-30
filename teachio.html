@@ -1,0 +1,680 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachio - Educational Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/dashboard-library.css">
+    <link rel="stylesheet" href="styles/quiz-study.css">
+    <link rel="stylesheet" href="styles/profile-tools.css">
+    <link rel="stylesheet" href="styles/restore.css">
+    <link rel="stylesheet" href="styles/extras.css">
+</head>
+<body>
+    <div id="authScreen" class="auth-screen">
+        <div class="auth-shell">
+            <div class="auth-brand">
+                <div class="auth-logo">Teachio</div>
+                <h1>Study smarter with your own material</h1>
+                <p>Create a local account to save your subjects, uploaded text, quizzes, mind maps, podcasts, and progress on this device.</p>
+            </div>
+            <div class="auth-card">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" type="button" id="loginTabBtn" onclick="showAuthTab('login')">Login</button>
+                    <button class="auth-tab" type="button" id="signupTabBtn" onclick="showAuthTab('signup')">Sign Up</button>
+                </div>
+                <div id="authMessage" class="auth-message" style="display: none;"></div>
+                <div id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input class="form-control" id="loginEmail" type="email" placeholder="name@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input class="form-control" id="loginPassword" type="password" placeholder="Enter your password">
+                    </div>
+                    <button class="btn btn-full" type="button" onclick="loginUser()">Login</button>
+                </div>
+                <div id="signupForm" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input class="form-control" id="signupName" type="text" placeholder="Your full name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input class="form-control" id="signupEmail" type="email" placeholder="name@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Grade / Board</label>
+                        <input class="form-control" id="signupMeta" type="text" placeholder="Example: Grade 10 • CBSE">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">School</label>
+                        <input class="form-control" id="signupSchool" type="text" placeholder="School or learning program">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input class="form-control" id="signupPassword" type="password" placeholder="Create a password">
+                    </div>
+                    <button class="btn btn-full" type="button" onclick="signupUser()">Create Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="interestsScreen" class="auth-screen" style="display: none;">
+        <div class="auth-shell">
+            <div class="auth-brand">
+                <div class="auth-logo">Teachio</div>
+                <h1>What are your interests?</h1>
+                <p>Select topics that match your learning style. You can choose multiple interests and add your own too!</p>
+            </div>
+            <div class="auth-card">
+                <div class="form-group">
+                    <label class="form-label">Select Your Interests</label>
+                    <div id="interestTagsContainer" class="interest-tags-container"></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Add Custom Interest</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input class="form-control" id="customInterestInput" type="text" placeholder="Type a new interest...">
+                        <button class="btn btn-secondary" type="button" onclick="addCustomInterest()">Add</button>
+                    </div>
+                </div>
+                <div id="customInterestsList" style="margin-top: 15px;"></div>
+                <div id="interestsMessage" class="auth-message" style="display: none; margin-top: 15px;"></div>
+                <button class="btn btn-full" type="button" onclick="completeInterestsSetup()" style="margin-top: 20px;">Continue to Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-wrapper" id="appShell" style="display: none;">
+        <aside class="sidebar">
+            <div class="logo">Teachio</div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+                    <span class="nav-icon">🏠</span> Dashboard
+                </li>
+                <li class="nav-item" data-page="library" onclick="showPage('library')">
+                    <span class="nav-icon">📖</span> Library
+                </li>
+                <li class="nav-item" data-page="quizzes" onclick="showPage('quizzes')">
+                    <span class="nav-icon">✍️</span> Quizzes
+                </li>
+                <li class="nav-item" data-page="study" onclick="showPage('study')">
+                    <span class="nav-icon">💬</span> Study
+                </li>
+                <li class="nav-item" data-page="mindmap" onclick="showPage('mindmap')">
+                    <span class="nav-icon">🧠</span> Mind Maps
+                </li>
+                <li class="nav-item" data-page="mnemonic" onclick="showPage('mnemonic')">
+                    <span class="nav-icon">💡</span> Mnemonics
+                </li>
+                <li class="nav-item" data-page="teachback" onclick="showPage('teachback')">
+                    <span class="nav-icon">👨‍🏫</span> Teach Back
+                </li>
+                <li class="nav-item" data-page="podcast" onclick="showPage('podcast')">
+                    <span class="nav-icon">🎙️</span> Podcast
+                </li>
+                <li class="nav-item" data-page="flashcards" onclick="showPage('flashcards')">
+                    <span class="nav-icon">🃏</span> Flashcards
+                </li>
+                <li class="nav-item" data-page="assignment" onclick="showPage('assignment')">
+                    <span class="nav-icon">📝</span> Assignment Grader
+                </li>
+                <li class="nav-item" data-page="profile" onclick="showPage('profile')">
+                    <span class="nav-icon">👤</span> Profile
+                </li>
+            </ul>
+            <div class="sidebar-footer" id="sidebarFooter">
+                <strong id="sidebarUserName">Student</strong><br>
+                <span id="sidebarUserMeta">Local learner profile</span>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <div class="header">
+                <div class="header-title" id="pageTitle">Dashboard</div>
+                <div class="header-actions">
+                    <span id="userName">Student</span>
+                    <button class="btn btn-secondary" type="button" onclick="logoutUser()">Log Out</button>
+                </div>
+            </div>
+
+            <div class="pages-container">
+                <div id="dashboard" class="page active">
+                    <div class="welcome-banner">
+                        <div class="welcome-text">
+                            <h2 id="welcomeHeading">Welcome!</h2>
+                            <p id="welcomeSubtext">Your progress will show up here as you study.</p>
+                        </div>
+                        <div class="streak-display">
+                            <div class="streak-number" id="streakNumber">0</div>
+                            <div class="streak-label">🔥 Day Streak</div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-icon">📚</div>
+                            <div class="stat-value" id="statSubjects">0</div>
+                            <div class="stat-label">Saved Subjects</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">✍️</div>
+                            <div class="stat-value" id="statQuizzes">0</div>
+                            <div class="stat-label">Quizzes Taken</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-value" id="statAverageScore">--</div>
+                            <div class="stat-label">Avg. Score</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-value" id="statStudyTime">0m</div>
+                            <div class="stat-label">Study Time</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="section-title">Recent Activity</h3>
+                        <div class="activity-list" id="recentActivityList"></div>
+                    </div>
+                </div>
+                <div id="library" class="page">
+                    <div class="library-grid">
+                        <div>
+                            <div class="card">
+                                <h3 class="section-title">My Subjects</h3>
+                                <div class="library-add-form">
+                                    <div class="form-group">
+                                        <label class="form-label" for="newSubjectName">Subject Name</label>
+                                        <input class="form-control" id="newSubjectName" type="text" placeholder="e.g. Physics">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="newSubjectEmoji">Icon</label>
+                                        <input class="form-control" id="newSubjectEmoji" type="text" maxlength="4" placeholder="e.g. ⚡">
+                                    </div>
+                                    <button class="btn" onclick="addSubject()">Add Subject</button>
+                                </div>
+                            </div>
+
+                            <div id="libraryEmptyState" class="card empty-state" style="display: none;">
+                                <h3>No subjects yet</h3>
+                                <p>Create your first subject, then add units and notes. This will become the data source for quizzes, study chat, and the rest of the app.</p>
+                            </div>
+
+                            <div id="subjectsContainer"></div>
+                        </div>
+
+                        <div class="card notes-editor-card">
+                            <div class="notes-editor-header">
+                                <div>
+                                    <h3 class="section-title" id="notesEditorTitle">Select a unit</h3>
+                                    <p id="notesEditorMeta" class="notes-editor-meta">Open a unit from the library to import study material and extract readable text.</p>
+                                </div>
+                            </div>
+                            <div id="notesEditorPlaceholder" class="empty-state compact">
+                                <h3>Your notes live here</h3>
+                                <p>Use the library on the left to add subjects and units. Then paste notes or import a text file.</p>
+                            </div>
+                            <div id="notesEditorPanel" style="display: none;">
+                                <div class="form-group">
+                                    <label class="form-label" for="unitFileInput">Import Study Material</label>
+                                    <input class="form-control" id="unitFileInput" type="file" accept=".pdf,.docx,.txt,.md,.text,.json">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="unitNotesInput">Extracted Text</label>
+                                    <textarea class="form-control notes-textarea" id="unitNotesInput" placeholder="Imported document text will appear here. You can lightly clean it up if needed."></textarea>
+                                </div>
+                                <div class="editor-actions">
+                                    <button class="btn" onclick="saveActiveUnitNotes()">Save Notes</button>
+                                    <button class="btn btn-secondary" onclick="clearActiveUnitNotes()">Clear Notes</button>
+                                    <button class="btn btn-danger" onclick="deleteActiveUnit()">Delete Unit</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="quizzes" class="page">
+                    <div id="quizSetup" class="card centered-panel centered-panel-sm">
+                        <h3 class="section-title">Start a Quiz</h3>
+                        <div class="form-group">
+                            <label class="form-label">Select Subject</label>
+                            <select class="form-control" id="quizSubject" onchange="updateUnits()">
+                                <option value="">Select a subject</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Select Unit</label>
+                            <select class="form-control" id="quizUnit" onchange="updateQuizSourceMeta()">
+                                <option value="">Select a unit</option>
+                            </select>
+                        </div>
+                        <p id="quizSourceMeta" class="meta-copy">Choose a unit for focused practice, or use All Units for a final evaluation that can unlock full subject mastery.</p>
+                        <button class="btn" onclick="startQuiz()">🎯 Generate Quiz</button>
+                    </div>
+
+                    <div id="quizPanel" class="quiz-panel card">
+                        <div class="panel-header-row">
+                            <div>
+                                <strong id="quizTitle">Physics • Electricity</strong>
+                                <p class="meta-copy meta-copy-tight">Question <span id="qNum">1</span> of <span id="qTotal">5</span></p>
+                            </div>
+                        </div>
+                        <p id="quizContextLabel" class="meta-copy meta-copy-tight">Questions generated only from your uploaded study material.</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 20%;"></div>
+                        </div>
+                        <div class="question-text" id="questionText">Question here</div>
+                        <div class="options" id="optionsContainer"></div>
+                        <div class="nav-buttons">
+                            <button class="btn btn-secondary" onclick="prevQuestion()">← Previous</button>
+                            <button class="btn" onclick="nextQuestion()" id="nextBtn">Next →</button>
+                        </div>
+                    </div>
+
+                    <div id="resultsPanel" class="results-panel card centered-panel centered-panel-md">
+                        <div class="score-circle">
+                            <div class="score-number" id="scoreNum">88</div>
+                            <div class="score-label">out of 100</div>
+                        </div>
+                        <h3 class="section-title section-title-compact">Great Work! 🎉</h3>
+                        <p class="meta-copy results-copy">Review your answers below to improve</p>
+                        <div id="quizInsightsContainer"></div>
+                        <div id="reviewContainer"></div>
+                        <div class="results-actions">
+                            <button class="btn btn-secondary" onclick="resetQuiz()">Try Again</button>
+                            <button class="btn" onclick="showPage('library')">Back to Library</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="study" class="page">
+                    <div class="study-layout">
+                        <div class="study-sidebar">
+                            <div class="study-sidebar-title">Study Scope</div>
+                            <div id="studySubjectList">
+                                <div class="study-selector-panel">
+                                    <div class="form-group study-form-group">
+                                        <label class="form-label" for="studySubject">Subject</label>
+                                        <select class="form-control" id="studySubject" onchange="updateStudyUnits()">
+                                            <option value="">Select a subject</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group study-form-group">
+                                        <label class="form-label" for="studyUnit">Unit</label>
+                                        <select class="form-control" id="studyUnit" onchange="handleStudyUnitChange()">
+                                            <option value="">Select a unit</option>
+                                        </select>
+                                    </div>
+                                    <div id="studySelectorMeta" class="study-selector-meta">Choose a subject, then narrow down to the exact unit you want to study from.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-area">
+                            <div class="chat-header">
+                                <strong id="chatSubject">Select a unit from your library</strong>
+                                <p class="meta-copy meta-copy-tight" id="chatSubjectMeta">Extracted document text will be sent as study context.</p>
+                            </div>
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="message bot">
+                                    <div class="message-avatar">T</div>
+                                    <div class="message-bubble">Hi! Pick a unit from the left and I will answer using the text extracted from that unit's uploaded material.</div>
+                                </div>
+                            </div>
+                            <div class="chat-input-area">
+                                <input type="text" class="chat-input" id="chatInput" placeholder="Ask a question..." onkeypress="if(event.key===&quot;Enter&quot;) sendMessage()">
+                                <button class="chat-send-btn" id="chatSendBtn" onclick="sendMessage()">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="mindmap" class="page">
+                    <div class="tool-page-shell tool-page-shell--wide">
+                        <div class="card mindmap-setup tool-page-card">
+                            <h3 class="section-title">Generate Mind Map</h3>
+                            <div class="form-group">
+                                <label class="form-label">Select Subject</label>
+                                <select class="form-control" id="mmSubject" onchange="updateMindMapUnits()">
+                                    <option value="">Select a subject</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Select Unit</label>
+                                <select class="form-control" id="mmUnit" onchange="updateMindMapMeta()">
+                                    <option value="">Select a unit</option>
+                                </select>
+                            </div>
+                            <p id="mindMapMeta" class="mindmap-meta">Mind maps will be generated only from extracted PDF, DOCX, or text content in the selected unit.</p>
+                            <button class="btn" onclick="generateMindMap()">🧠 Generate Mind Map</button>
+                        </div>
+                        <div id="mmPreview" class="card mindmap-preview tool-page-card" style="display: none;">
+                            <div class="mindmap-preview-header">
+                                <div class="mindmap-icon">🧠</div>
+                                <div>
+                                    <h3 class="mindmap-preview-title" id="mmTitle">Mind Map</h3>
+                                    <p id="mmSourceLabel" class="mindmap-meta">Generated only from your uploaded study material.</p>
+                                </div>
+                            </div>
+                            <div id="mmCanvas" class="mindmap-canvas"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="mnemonic" class="page">
+                    <div class="tool-page-shell tool-page-shell--wide">
+                        <h3 class="section-title">Memory Aids & Mnemonics</h3>
+                        <div class="card tool-page-card">
+                            <div class="form-group">
+                                <label class="form-label">Select Subject</label>
+                                <select class="form-control" id="mnSubject" onchange="updateMnemonicUnits()">
+                                    <option value="">Select a subject</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Select Unit</label>
+                                <select class="form-control" id="mnUnit" onchange="updateMnemonicMeta()">
+                                    <option value="">Select a unit</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">What should the mnemonic help with? <span class="label-optional">Optional</span></label>
+                                <input class="form-control" id="mnFocus" type="text" placeholder="Example: stages, causes, formula parts, sequence of events">
+                            </div>
+                            <p id="mnemonicMeta" class="meta-copy">Mnemonics will be generated only from extracted PDF, DOCX, or text content in the selected unit.</p>
+                            <button class="btn" onclick="generateMnemonics()">✨ Generate Mnemonics</button>
+                        </div>
+                        <div id="mnemonicResults" class="mnemonic-grid tool-page-results tool-page-results-spaced"></div>
+                    </div>
+                </div>
+
+                <div id="teachback" class="page">
+                    <div class="tool-page-shell">
+                        <div class="card teachback-setup tool-page-card">
+                            <h3 class="section-title">Teach Back</h3>
+                            <p class="meta-copy">Pick a unit, let AI break it into a teaching path, and then explain each subtopic back in your own words.</p>
+                            <div class="form-group">
+                                <label class="form-label">Select Subject</label>
+                                <select class="form-control" id="tbSubject" onchange="updateTeachBackUnits()">
+                                    <option value="">Select a subject</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Select Unit</label>
+                                <select class="form-control" id="tbTopic" onchange="updateTeachBackMeta()">
+                                    <option value="">Select a unit</option>
+                                </select>
+                            </div>
+                            <p id="teachBackMeta" class="meta-copy">Teach Back checks your explanation against the extracted PDF, DOCX, or text content from the selected unit.</p>
+                            <div class="teachback-actions">
+                                <button class="btn" id="tbStartBtn" onclick="startTeachBack()">Generate Teach Back Path</button>
+                                <button class="btn btn-secondary" id="tbResetBtn" onclick="resetTeachBackExperience()" style="display: none;">Reset Session</button>
+                            </div>
+                        </div>
+                        <div id="tbSession" class="card teachback-session tool-page-card" style="display: none;">
+                            <div class="teachback-session-head">
+                                <div>
+                                    <div class="teachback-kicker">Guided Sequence</div>
+                                    <h3 class="section-title teachback-session-title" id="tbSessionTitle">Teach Back Session</h3>
+                                    <p class="meta-copy teachback-session-copy" id="tbSessionOverview"></p>
+                                </div>
+                                <div class="teachback-progress-pill" id="tbProgressPill">Topic 1 of 1</div>
+                            </div>
+                            <div class="teachback-topic-strip" id="tbTopicStrip"></div>
+                            <div class="teachback-stage-grid">
+                                <div class="teachback-main">
+                                    <div class="teachback-panel teachback-panel-explain" id="tbExplainPanel">
+                                        <div class="teachback-panel-label">AI Explanation</div>
+                                        <h4 class="teachback-topic-title" id="tbCurrentTopicTitle"></h4>
+                                        <p class="teachback-topic-copy" id="tbCurrentTopicExplanation"></p>
+                                        <div class="teachback-actions teachback-actions-inline">
+                                            <button class="btn" id="tbUnderstandBtn" onclick="revealTeachBackQuestion()">I Understand</button>
+                                            <button class="btn btn-secondary" id="tbSkipExplainBtn" onclick="skipTeachBackTopic()">Skip Topic</button>
+                                        </div>
+                                    </div>
+                                    <div class="teachback-panel teachback-panel-question" id="tbQuestionPanel" style="display: none;">
+                                        <div class="teachback-panel-label">Your Turn</div>
+                                        <p class="teachback-question" id="tbCurrentQuestion"></p>
+                                        <div class="form-group">
+                                            <label class="form-label" for="tbExplanation">Teach it back</label>
+                                            <textarea class="form-control form-textarea teachback-response" id="tbExplanation" placeholder="Explain the idea, connect it to the unit, and walk through your reasoning..."></textarea>
+                                        </div>
+                                        <div class="teachback-actions teachback-actions-inline">
+                                            <button class="btn" id="tbSubmitBtn" onclick="submitTeachBack()">Submit Response</button>
+                                            <button class="btn btn-secondary" id="tbNextBtn" onclick="moveToNextTeachBackTopic()" style="display: none;">Next Topic</button>
+                                            <button class="btn btn-secondary" id="tbSkipBtn" onclick="skipTeachBackTopic()">Skip Topic</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="tbFeedback" class="teachback-feedback-column" style="display: none;">
+                                    <div class="teachback-panel teachback-panel-feedback">
+                                        <div class="teachback-panel-label">AI Feedback</div>
+                                        <div id="tbSummary" class="feedback-message"></div>
+                                        <div id="tbCoverage" class="stack-gap-sm"></div>
+                                        <div id="tbMissed" class="stack-gap-sm"></div>
+                                        <div id="tbNextStep" class="feedback-message stack-gap-sm"></div>
+                                        <div class="teachback-actions teachback-actions-inline" id="tbFeedbackActions" style="display: none;">
+                                            <button class="btn" id="tbFeedbackNextBtn" onclick="moveToNextTeachBackTopic()">Next Topic</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="tbCompletion" class="card tool-page-card teachback-completion" style="display: none;">
+                            <div class="teachback-completion-badge">Session complete</div>
+                            <h3 class="section-title">You finished the teach back path</h3>
+                            <p class="meta-copy teachback-session-copy" id="tbCompletionCopy"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="podcast" class="page">
+                    <div class="tool-page-shell tool-page-shell--wide">
+                        <h3 class="section-title">Educational Podcasts</h3>
+                        <div class="card tool-page-card">
+                            <div class="form-group">
+                                <label class="form-label">Select Subject</label>
+                                <select class="form-control" id="podSubject" onchange="updatePodcastUnits()">
+                                    <option value="">Select a subject</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Select Unit</label>
+                                <select class="form-control" id="podUnit" onchange="updatePodcastMeta()">
+                                    <option value="">Select a unit</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Podcast Style</label>
+                                <select class="form-control" id="podStyle">
+                                    <option value="friendly recap">Friendly recap</option>
+                                    <option value="exam revision">Exam revision</option>
+                                    <option value="storytelling lesson">Storytelling lesson</option>
+                                </select>
+                            </div>
+                            <p id="podcastMeta" class="meta-copy">Podcasts will be generated only from extracted PDF, DOCX, or text content in the selected unit.</p>
+                            <button class="btn" onclick="generatePodcast()">🎙 Generate Podcast Episode</button>
+                        </div>
+                        <div id="podcastEpisode" class="podcast-episode tool-page-results" style="display: none;">
+                            <div class="podcast-card">
+                                <div class="podcast-icon">🎙</div>
+                                <div class="podcast-title" id="podcastTitle">Episode Title</div>
+                                <div class="podcast-desc" id="podcastDesc">Generated from your uploaded study material.</div>
+                            </div>
+                            <div class="card stack-gap-md">
+                                <div class="podcast-controls">
+                                    <button class="btn" type="button" id="podcastPlayBtn" onclick="playPodcastAudio()">▶ Play Audio</button>
+                                    <button class="btn btn-secondary" type="button" id="podcastPauseBtn" onclick="pausePodcastAudio()">Pause</button>
+                                    <button class="btn btn-secondary" type="button" id="podcastStopBtn" onclick="stopPodcastAudio()">Stop</button>
+                                </div>
+                                <p id="podcastAudioStatus" class="podcast-audio-status">Audio is ready when an episode is generated.</p>
+                            </div>
+                            <div id="podcastSegments" class="podcast-grid stack-gap-md"></div>
+                            <div id="podcastScript" class="card podcast-script stack-gap-md"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="flashcards" class="page">
+                    <div class="tool-page-shell tool-page-shell--wide">
+                        <div class="card flashcards-setup tool-page-card">
+                            <h3 class="section-title">Study Flashcards</h3>
+                            <p class="flashcards-copy">Pick a unit and generate quick question-and-answer cards for internal recall practice.</p>
+                            <div class="form-group">
+                                <label class="form-label">Select Subject</label>
+                                <select class="form-control" id="fcSubject" onchange="updateFlashcardUnits()">
+                                    <option value="">Select a subject</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Select Unit</label>
+                                <select class="form-control" id="fcUnit" onchange="updateFlashcardMeta()">
+                                    <option value="">Select a unit</option>
+                                </select>
+                            </div>
+                            <p id="flashcardMeta" class="flashcards-meta">Flashcards will be generated only from extracted PDF, DOCX, or text content in the selected unit.</p>
+                            <button class="btn" onclick="generateFlashcards()">Generate Flashcards</button>
+                        </div>
+                        <div id="flashcardsDeck" class="flashcards-deck tool-page-results" style="display: none;">
+                            <div class="flashcards-deck-header">
+                                <div>
+                                    <h3 id="flashcardsTitle" class="section-title section-title-with-subcopy">Flashcards</h3>
+                                    <p id="flashcardsSource" class="flashcards-meta">Generated from your uploaded study material.</p>
+                                </div>
+                                <div id="flashcardsCount" class="flashcards-count">0 cards</div>
+                            </div>
+                            <div id="flashcardsGrid" class="flashcards-grid"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="assignment" class="page">
+                    <div class="tool-page-shell tool-page-shell--wide">
+                        <div class="card assignment-setup tool-page-card">
+                            <h3 class="section-title">Assignment Grader</h3>
+                            <p class="assignment-copy">Upload your assignment, paste the rubric, and let Teachio estimate the grade while pointing out what to improve.</p>
+                            <div class="form-group">
+                                <label class="form-label" for="assignmentFile">Upload Assignment</label>
+                                <input class="form-control" id="assignmentFile" type="file" accept=".pdf,.docx,.txt,.md,.text,.json" onchange="handleAssignmentFileUpload(event)">
+                            </div>
+                            <p id="assignmentFileMeta" class="assignment-meta">PDF, DOCX, and text formats are supported.</p>
+                            <div class="form-group">
+                                <label class="form-label" for="assignmentText">Extracted Assignment Text</label>
+                                <textarea class="form-control assignment-textarea" id="assignmentText" placeholder="Uploaded assignment text will appear here so you can verify what the grader sees."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="assignmentRubric">Rubric</label>
+                                <textarea class="form-control assignment-textarea rubric-textarea" id="assignmentRubric" placeholder="Paste the rubric, grading criteria, expectations, or marking scheme here."></textarea>
+                            </div>
+                            <div class="form-group assignment-score-row">
+                                <div>
+                                    <label class="form-label" for="assignmentOutOf">Out Of</label>
+                                    <input class="form-control" id="assignmentOutOf" type="number" min="1" step="1" placeholder="e.g. 20">
+                                </div>
+                            </div>
+                            <button class="btn" onclick="gradeAssignment()">Grade Assignment</button>
+                        </div>
+                        <div id="assignmentResults" class="assignment-results tool-page-results" style="display: none;">
+                            <div class="assignment-results-header">
+                                <div class="score-circle assignment-score-circle">
+                                    <div class="score-number" id="assignmentScore">16</div>
+                                    <div class="score-label">predicted score</div>
+                                </div>
+                                <div class="assignment-summary-card">
+                                    <h3 id="assignmentSummaryTitle" class="section-title section-title-with-subcopy">Estimated Grade</h3>
+                                    <p id="assignmentSummary" class="assignment-copy">Summary of how this assignment performs against the rubric.</p>
+                                </div>
+                            </div>
+                            <div class="assignment-panels">
+                                <div class="card assignment-panel">
+                                    <h3 class="section-title">Strengths</h3>
+                                    <div id="assignmentStrengths" class="assignment-list"></div>
+                                </div>
+                                <div class="card assignment-panel">
+                                    <h3 class="section-title">How To Improve</h3>
+                                    <div id="assignmentImprovements" class="assignment-list"></div>
+                                </div>
+                            </div>
+                            <div class="card assignment-panel">
+                                <h3 class="section-title">Rubric Breakdown</h3>
+                                <div id="assignmentBreakdown" class="assignment-breakdown"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="profile" class="page">
+                    <div class="profile-page-shell">
+                        <div class="card">
+                            <div class="profile-header">
+                                <div class="profile-avatar" id="profileAvatar">S</div>
+                                <div class="profile-info">
+                                    <h2 id="profileName">Student</h2>
+                                    <p id="profileEmail">student@example.com</p>
+                                    <p id="profileMeta">Local learner profile</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="section-title">Your Interests</h3>
+                            <p class="profile-progress-copy">These interests help personalize your learning aids like podcasts, mnemonics, and study material.</p>
+                            <div id="profileInterestsTags" class="interest-tags-display" style="margin-bottom: 15px;"></div>
+                            <button class="btn btn-secondary" type="button" onclick="showEditInterestsModal()">Edit Interests</button>
+                        </div>
+
+                        <div class="card">
+                            <div class="toggle">
+                                <div class="toggle-label">
+                                    <strong>Email Notifications</strong>
+                                    <p class="meta-copy meta-copy-tight">Get updates about new content</p>
+                                </div>
+                                <div class="toggle-switch on" onclick="toggleSwitch(this)">
+                                    <div class="toggle-dot"></div>
+                                </div>
+                            </div>
+                            <div class="toggle">
+                                <div class="toggle-label">
+                                    <strong>Daily Reminders</strong>
+                                    <p class="meta-copy meta-copy-tight">Remind me to study daily</p>
+                                </div>
+                                <div class="toggle-switch on" onclick="toggleSwitch(this)">
+                                    <div class="toggle-dot"></div>
+                                </div>
+                            </div>
+                            <div class="toggle">
+                                <div class="toggle-label">
+                                    <strong>Quiz Feedback</strong>
+                                    <p class="meta-copy meta-copy-tight">Get detailed quiz analysis</p>
+                                </div>
+                                <div class="toggle-switch" onclick="toggleSwitch(this)">
+                                    <div class="toggle-dot"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="section-title">Mastery Progress</h3>
+                            <p class="profile-progress-copy">Progress bars are based on quiz accuracy for each unit, then rolled up into each subject.</p>
+                            <div id="profileSubjects" class="profile-progress-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
+    <script src="scripts/core.js"></script>
+    <script src="scripts/library-study.js"></script>
+    <script src="scripts/navigation.js"></script>
+    <script src="scripts/learning-tools.js"></script>
+    <script src="scripts/revision-tools.js"></script>
+</body>
+</html>
